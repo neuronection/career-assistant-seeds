@@ -1,0 +1,946 @@
+{
+  "contract": "seed-repo-rules",
+  "schema": 1,
+  "product": "career",
+  "formats": {
+    "ats_presets": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "ats-preset:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "slug",
+        "name",
+        "connector_key",
+        "platform",
+        "category",
+        "config"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "connector_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "ats",
+            "remote"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "countries": {
+          "type": "string[]",
+          "maxItems": 50
+        },
+        "regions": {
+          "type": "string[]",
+          "maxItems": 10
+        },
+        "worldwide": {
+          "type": "boolean"
+        },
+        "languages": {
+          "type": "string[]",
+          "maxItems": 20
+        },
+        "work_modes": {
+          "type": "string[]",
+          "maxItems": 3
+        },
+        "homepage": {
+          "type": "string",
+          "pattern": "^https://",
+          "maxLength": 500
+        },
+        "openings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "config": {
+          "type": "object"
+        }
+      },
+      "caps": {
+        "max_items": 300
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "endpoint_descriptors": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "endpoint:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "label",
+        "connector_key",
+        "server",
+        "method",
+        "path",
+        "auth"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "connector_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "server": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^https://"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^/(?!.*\\.\\.)"
+        },
+        "auth": {
+          "type": "string",
+          "enum": [
+            "none",
+            "api_key",
+            "bearer",
+            "oauth"
+          ]
+        },
+        "countries": {
+          "type": "string[]",
+          "maxItems": 50
+        },
+        "regions": {
+          "type": "string[]",
+          "maxItems": 10
+        },
+        "worldwide": {
+          "type": "boolean"
+        },
+        "languages": {
+          "type": "string[]",
+          "maxItems": 20
+        },
+        "docs_url": {
+          "type": "string",
+          "pattern": "^https://",
+          "maxLength": 600
+        }
+      },
+      "object_arrays": {
+        "params": {
+          "max_items": 20,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[\\s\\S]{1,80}$"
+            },
+            "required": {
+              "type": "boolean"
+            },
+            "type": {
+              "enum": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          }
+        }
+      },
+      "caps": {
+        "max_items": 100
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "job_families": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "job-family:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "parent_key": {
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "caps": {
+        "max_items": 200
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "job_types": {
+      "format_version": 2,
+      "seed_key": {
+        "prefix": "job-type:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "code",
+        "title",
+        "family_key",
+        "attributes",
+        "skills",
+        "interests"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "family_key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "attributes": {
+          "type": "object"
+        },
+        "interests": {
+          "type": "string[]",
+          "maxItems": 40
+        }
+      },
+      "object_arrays": {
+        "skills": {
+          "max_items": 40,
+          "required": [
+            "skill_key"
+          ],
+          "properties": {
+            "skill_key": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,63}$"
+            },
+            "required_level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "importance": {
+              "enum": [
+                "core",
+                "important",
+                "bonus"
+              ]
+            }
+          }
+        }
+      },
+      "caps": {
+        "max_items": 2000
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "job_relations": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "job-relation:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "from",
+        "to",
+        "type",
+        "weight"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "similar_to",
+            "specialises_into",
+            "leads_to",
+            "alternative_to",
+            "prerequisite_of"
+          ]
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "caps": {
+        "max_items": 10000
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "career_paths": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "career-path:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "job",
+        "title",
+        "steps"
+      ],
+      "properties": {
+        "job": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "object_arrays": {
+        "steps": {
+          "max_items": 20,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "education",
+                "experience",
+                "certification",
+                "job"
+              ]
+            },
+            "label": {
+              "type": "string"
+            },
+            "optional": {
+              "type": "boolean"
+            },
+            "family_key": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,63}$"
+            },
+            "skill_key": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{1,63}$"
+            },
+            "education_level": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "caps": {
+        "max_items": 500
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "skills": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "skill:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "key",
+        "label",
+        "category"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "parent_key": {
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "parent_source": {
+          "type": "string",
+          "maxLength": 20
+        }
+      },
+      "caps": {
+        "max_items": 2000
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "interest_tags": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "interest:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "key",
+        "label",
+        "category"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{1,63}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "topic",
+            "industry"
+          ]
+        }
+      },
+      "caps": {
+        "max_items": 1000
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "assessment_questions": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "assessment-question:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "prompt",
+        "phase",
+        "kind",
+        "options"
+      ],
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "help": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "phase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "scenario_mcq",
+            "time_allocation",
+            "ranking",
+            "slider"
+          ]
+        },
+        "sort_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "audience_stages": {
+          "type": "string[]",
+          "maxItems": 10
+        },
+        "time_split": {}
+      },
+      "object_arrays": {
+        "options": {
+          "max_items": 12,
+          "required": [
+            "id",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[\\s\\S]{1,60}$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "^[\\s\\S]{1,300}$"
+            },
+            "detail": {
+              "type": "string",
+              "pattern": "^[\\s\\S]{0,500}$"
+            }
+          }
+        }
+      },
+      "caps": {
+        "max_items": 50
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "assessment_templates": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "assessment-template:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "key",
+        "version",
+        "title",
+        "content"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "audience_stages": {
+          "type": "string[]",
+          "maxItems": 10
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "content": {
+          "type": "object"
+        }
+      },
+      "derived_key": [
+        {
+          "template": "assessment-template:${key}/v${version}"
+        }
+      ],
+      "caps": {
+        "max_items": 20
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "cv_templates": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "cv-template:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "key",
+        "version",
+        "title",
+        "content"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
+        "page_size": {
+          "type": "string",
+          "enum": [
+            "a4",
+            "letter"
+          ]
+        },
+        "ats_safe": {
+          "type": "boolean"
+        },
+        "content": {
+          "type": "object"
+        }
+      },
+      "derived_key": [
+        {
+          "template": "cv-template:${key}/v${version}"
+        }
+      ],
+      "caps": {
+        "max_items": 50
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "metric_dimensions": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "metric-dimension:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "key",
+        "label",
+        "group"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,59}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "group": {
+          "type": "string",
+          "enum": [
+            "interest",
+            "value",
+            "workstyle",
+            "constraint",
+            "aptitude"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "scalar",
+            "vector"
+          ]
+        },
+        "reverse_score": {
+          "type": "boolean"
+        },
+        "sources": {
+          "type": "string[]",
+          "maxItems": 20
+        },
+        "consumers": {
+          "type": "string[]",
+          "maxItems": 20
+        }
+      },
+      "derived_key": [
+        {
+          "template": "metric-dimension:${key}"
+        }
+      ],
+      "caps": {
+        "max_items": 200
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "metric_category_anchors": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "interest-category:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "category",
+        "letter"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "letter": {
+          "type": "string",
+          "enum": [
+            "realistic",
+            "investigative",
+            "artistic",
+            "social",
+            "enterprising",
+            "conventional"
+          ]
+        }
+      },
+      "derived_key": [
+        {
+          "template": "interest-category:${category}"
+        }
+      ],
+      "caps": {
+        "max_items": 200
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    },
+    "skill_packs": {
+      "format_version": 1,
+      "seed_key": {
+        "prefix": "skill-pack:",
+        "pattern": "^[a-z][a-z0-9-]{1,63}:[a-z0-9][a-z0-9._/-]{0,119}$"
+      },
+      "required": [
+        "key",
+        "version",
+        "title",
+        "task",
+        "instructions"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "task": {
+          "type": "string",
+          "enum": [
+            "assessment_generate",
+            "template_design",
+            "profile_analyze",
+            "job_generate",
+            "relation_suggest",
+            "match_score",
+            "university_parse",
+            "chat",
+            "chat_ops",
+            "assist",
+            "path_suggest",
+            "posting_map",
+            "job_type_proposal",
+            "posting_extract",
+            "posting_skill_resolve",
+            "detail_triage",
+            "company_triage",
+            "target_resolve",
+            "transcribe",
+            "cv_ocr",
+            "cv_parse",
+            "cv_template_design",
+            "cv_template_review",
+            "cv_template_pick",
+            "cv_build_review",
+            "cv_suggest",
+            "cv_cover_letter",
+            "cv_builder_chat",
+            "cv_draft",
+            "cv_synth",
+            "catalog_enrich",
+            "chat_title",
+            "autopilot_run",
+            "interview_plan",
+            "interview_turn",
+            "interview_debrief",
+            "embed",
+            "mcp_tool_call",
+            "query_curator",
+            "sandbox_capability_call",
+            "tool_run",
+            "translate",
+            "path_draft",
+            "skill_relation_suggest",
+            "smart_search",
+            "decision",
+            "decision_tool_dispatch",
+            "decision_boolean_gate",
+            "decision_choice",
+            "decision_score"
+          ]
+        },
+        "instructions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "derived_key": [
+        {
+          "template": "skill-pack:${key}/v${version}"
+        }
+      ],
+      "caps": {
+        "max_items": 50
+      },
+      "unknown_keys": "reject",
+      "envelope_required": [
+        "item_type",
+        "dataset_vintage"
+      ]
+    }
+  }
+}
