@@ -8,11 +8,11 @@ This guide gets a new publisher from zero to a pack a Career Assistant instance 
 |---|---|
 | employer tenants on a public ATS | `ats_presets` |
 | public endpoint URLs/auth hints | `endpoint_descriptors` |
-| occupation archetypes | `job_types` (Plan 219) |
-| company names/aliases/domains | `companies` (Plan 219) |
-| a graph of topics/skills/prerequisites | `roadmap_graph` (Plan 223) |
-| Markdown topic content with node ids | `roadmap_content` (Plan 223) |
-| a link to a roadmap you may **not** redistribute | `external_reference` (Plan 223) |
+| occupation archetypes | `job_types` (planned) |
+| company names/aliases/domains | `companies` (planned) |
+| a graph of topics/skills/prerequisites | `roadmap_graph` (planned) |
+| Markdown topic content with node ids | `roadmap_content` (planned) |
+| a link to a roadmap you may **not** redistribute | `external_reference` (planned) |
 
 If the source is “personal use only”, “no redistribution”, or `NOASSERTION`, stop: do not put its content in a pack. Use `external_reference` (title/URL/attribution) or keep it private.
 

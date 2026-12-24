@@ -11,7 +11,7 @@ The layout is deliberately three-level versioned so future formats do not force 
 | Level | Field | Owner | Change rule |
 |---|---|---|---|
 | Repository layout | `seed-repo.json` → `schemaVersion` (integer) | This contract | Breaking layout changes bump it; the app refuses unknown majors |
-| Pack envelope | `manifest.json` → `schema_version` (`"1.0"`) | Family seed-pack contract (ADR-0056) | New pack format = new major; app refuses unknown |
+| Pack envelope | `manifest.json` → `schema_version` (`"1.0"`) | Family seed-pack contract | New pack format = new major; app refuses unknown |
 | Item format | item envelope → `format` + `format_version` | App adapter registry | New format = new key/version; unknown formats are stored but not applied |
 
 ---
@@ -116,7 +116,7 @@ The same index is valid when served over HTTPS (`GET /seed-repo.json`). A non-gi
 
 ## 3. Pack manifest
 
-The pack manifest is the family seed-pack manifest (ADR-0056), unchanged:
+The pack manifest is the family seed-pack manifest, unchanged:
 
 ```json
 {

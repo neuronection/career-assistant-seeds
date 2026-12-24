@@ -1,4 +1,4 @@
-# Format: `roadmap_content` (v1, planned — Plan 223)
+# Format: `roadmap_content` (v1, planned)
 
 One item = Markdown content for one roadmap node, keyed by a stable node identity. This is the format for content a publisher is **allowed to redistribute**. It is not a graph by itself; pair it with `roadmap_graph` when the graph is also licensed.
 

@@ -1,6 +1,6 @@
 # Format: `posting_snapshot` (v1, planned)
 
-**Status:** planned; not implemented in Plan 218. The live source-sync path already deduplicates postings.
+**Status:** planned; not implemented yet. The live source-sync path already deduplicates postings.
 
 One item = one job listing at a point in time, imported from a provider snapshot rather than fetched live. The app applies the same posting identity as the live path, so a later snapshot or live sync cannot duplicate it.
 

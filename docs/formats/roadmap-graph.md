@@ -1,6 +1,6 @@
-# Format: `roadmap_graph` (v1, planned — Plan 223)
+# Format: `roadmap_graph` (v1, planned)
 
-One item = a graph of topics/skills/tools and their prerequisite/next/related edges. This is a **licensed graph** format; the app maps it to a career-roadmap/learning surface in Plan 223. The repo layout does not change when the adapter lands.
+One item = a graph of topics/skills/tools and their prerequisite/next/related edges. This is a **licensed graph** format; the app maps it to a career-roadmap/learning surface when the adapter lands. The repo layout does not change when the adapter lands.
 
 ```json
 {
@@ -44,10 +44,10 @@ One item = a graph of topics/skills/tools and their prerequisite/next/related ed
 | `nodes[]` | yes | ≤ 2,000; each `seed_key` `roadmap-node:<body>`, `label`, `kind` (`topic|skill|tool|concept`), optional `summary` ≤ 1,000, optional `url` |
 | `edges[]` | yes | ≤ 10,000; `from`/`to` must reference nodes in the same item; `kind` `prerequisite|next|related` |
 
-## Adapter (Plan 223)
+## Adapter
 
 - Resolve `roadmap-node:<body>` to a stable roadmap node row; unresolved references are deferred, never invented.
-- A graph is applied as a **reviewable batch**, not directly into the catalog. Mapping to `career_paths`/`career_path_steps`, `jobs` or `job_relations` is a Plan 223 decision; the repo format stays neutral.
+- A graph is applied as a **reviewable batch**, not directly into the catalog. Mapping to `career_paths`/`career_path_steps`, `jobs` or `job_relations` is a product decision; the repo format stays neutral.
 - The app may render the graph read-only before any mapping.
 
 ## License

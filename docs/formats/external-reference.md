@@ -1,4 +1,4 @@
-# Format: `external_reference` (v1, planned — Plan 223)
+# Format: `external_reference` (v1, planned)
 
 One item = a **link and attribution, no content**. This is how a source that cannot be redistributed (e.g. `developer-roadmap`) can still be discoverable without violating its license. The app renders a reference card and a link-out; it never stores the source content, never exports it, never federates it.
 
