@@ -1,4 +1,4 @@
-# Format: `companies` (v1, planned — Plan 219)
+# Format: `companies` (v1, planned)
 
 One item = one company identity hint. The app stages aliases/domains into the existing organization matcher; it never auto-merges.
 
@@ -24,7 +24,7 @@ One item = one company identity hint. The app stages aliases/domains into the ex
 }
 ```
 
-Rules (Plan 219):
+Rules:
 
 - `seed_key` identity; `name`/aliases/domains are attributes.
 - Domains are lowercase hostnames, no scheme/path.
